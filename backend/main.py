@@ -75,8 +75,8 @@ async def webhook(request: Request):
 
 @app.get("/health")
 async def health():
-    return {"status": "running"}
-
+    return {"status": "running succesfully ie webhook is suceessfully configured"}
+ 
 
 # ─── GitHub App Install Flow ───────────────────────────────────────────────────
 
