@@ -35,6 +35,15 @@ def run(pr_id: str, pr_title: str, pr_body: str, diff_text: str, repo: str) -> d
     contradiction = detect_contradiction(diff_text, context["context_text"])
     context["contradiction"] = contradiction
     return context
+def run(pr_id: str, pr_title: str, pr_body: str, diff_text: str, repo: str) -> dict:
+    store_pr_in_memory(pr_id, pr_title, pr_body, diff_text, repo)
+    context = get_related_context(diff_text, repo)
+    contradiction = detect_contradiction(diff_text, context["context_text"])
+    return {
+        "context_text": context["context_text"],
+        "contradiction": contradiction,
+        "related_prs": context["related_prs"]
+    }
 
 
 if __name__ == "__main__":
