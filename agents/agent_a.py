@@ -54,9 +54,21 @@ Severity: critical, high, medium, low"""
         print(f"[Agent A] JSON parse error: {e}")
         return []
 
+def run(repo_name: str, pr_number: int,
+        developer: str,
+        dev_profile: str = "") -> dict:
 
-def run(repo_name: str, pr_number: int, developer: str, dev_profile: str = "") -> dict:
     diff = get_pr_diff(repo_name, pr_number)
+
     files = get_changed_files(repo_name, pr_number)
+
     issues = analyze_diff(diff, developer, dev_profile)
-    return {"diff_issues": issues, "diff_text": diff, "changed_files": files}
+
+    conflicts = detect_pr_conflicts(repo_name, pr_number)
+
+    return {
+        "diff_issues": issues,
+        "diff_text": diff,
+        "changed_files": files,
+        "pr_conflicts": conflicts
+    }
